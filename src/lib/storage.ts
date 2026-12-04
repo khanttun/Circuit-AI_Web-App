@@ -65,7 +65,12 @@ export function saveSessionConversations(conversations: Conversation[]) {
   if (!canUseStorage("localStorage")) return;
   const persisted = conversations.map((conversation) => ({
     ...conversation,
-    messages: conversation.messages.map(({ attachments: _attachments, voiceNote: _voiceNote, ...message }) => message),
+    messages: conversation.messages.map((message) => ({
+      id: message.id,
+      role: message.role,
+      content: message.content,
+      createdAt: message.createdAt,
+    })),
   }));
   try {
     window.localStorage.setItem(STORAGE_KEYS.conversations, JSON.stringify(persisted));

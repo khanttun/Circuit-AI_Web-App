@@ -54,7 +54,7 @@ type AppContextValue = {
   startNewConversation: () => void;
   selectConversation: (id: string) => void;
   deleteConversation: (id: string) => void;
-  sendMessage: (payload: SendPayload) => Promise<void>;
+  sendMessage: (payload: SendPayload) => Promise<boolean>;
   regenerateLast: () => Promise<void>;
   testConnection: () => Promise<void>;
   requestError: string | null;

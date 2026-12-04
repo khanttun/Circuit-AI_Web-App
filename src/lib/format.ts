@@ -52,8 +52,8 @@ export function titleFromMessage(content: string) {
 export function normalizeAssistantText(content: string) {
   return content
     .replace(/\$([\s\S]*?)\$/g, "$1")
-    .replace(/\\\((.*?)\\\)/gs, "$1")
-    .replace(/\\\[(.*?)\\\]/gs, "$1")
+    .replace(/\\\(([\s\S]*?)\\\)/g, "$1")
+    .replace(/\\\[([\s\S]*?)\\\]/g, "$1")
     .replace(/\\(Omega|ohm)\b/g, "Ω")
     .replace(/\\mu\b/g, "μ")
     .replace(/\\times\b/g, "×")
