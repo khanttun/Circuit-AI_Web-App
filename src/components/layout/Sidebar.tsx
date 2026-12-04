@@ -10,6 +10,7 @@ import {
   PanelLeftClose,
   Settings,
   Trash2,
+  X,
 } from "lucide-react";
 import { Logo } from "@/components/brand/Logo";
 import { useApp } from "@/context/app-context";
@@ -202,6 +203,14 @@ export function MobileDrawer() {
         transition={{ duration: 0.2, ease: "easeOut" }}
         className="relative h-full w-[min(280px,86vw)] bg-canvas shadow-xl"
       >
+        <button
+          type="button"
+          onClick={() => setMobileNavOpen(false)}
+          className="absolute right-3 top-3 z-10 rounded-lg p-2 text-faint transition hover:bg-light-sand hover:text-ink"
+          aria-label="Close navigation"
+        >
+          <X className="h-5 w-5" />
+        </button>
         <Sidebar variant="mobile" onNavigate={() => setMobileNavOpen(false)} />
       </motion.div>
     </div>

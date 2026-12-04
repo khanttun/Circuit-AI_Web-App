@@ -22,7 +22,7 @@ export function TopBar() {
   const showingChat = Boolean(activeConversation) && !isSettings;
 
   return (
-    <header className="flex h-14 shrink-0 items-center gap-3 border-b border-stroke bg-canvas/90 px-4 backdrop-blur-sm lg:px-6">
+    <header className="flex h-[calc(3.5rem+env(safe-area-inset-top))] min-h-14 shrink-0 items-end gap-3 border-b border-stroke bg-canvas/90 px-4 pb-2 pt-[env(safe-area-inset-top)] backdrop-blur-sm lg:h-14 lg:items-center lg:px-6 lg:py-0">
       <button
         type="button"
         onClick={showingChat ? startNewConversation : toggleSidebar}

@@ -17,6 +17,13 @@ export function MarkdownContent({ content }: { content: string }) {
           pre({ children }) {
             return <CodeBlock>{children}</CodeBlock>;
           },
+          table({ children }) {
+            return (
+              <div className="markdown-table-scroll" role="region" aria-label="Scrollable table">
+                <table>{children}</table>
+              </div>
+            );
+          },
         }}
       >
         {normalizeAssistantText(content)}

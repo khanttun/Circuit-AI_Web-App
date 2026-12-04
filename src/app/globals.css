@@ -68,6 +68,7 @@ body {
   min-height: 100%;
   background: var(--app-canvas);
   color: var(--app-ink);
+  overscroll-behavior: none;
 }
 
 body {
@@ -95,6 +96,12 @@ textarea:focus-visible,
 input:focus-visible {
   outline: 2px solid var(--app-focus);
   outline-offset: 2px;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
 }
 
 .history-row {
@@ -204,6 +211,32 @@ input:focus-visible {
   width: 100%;
   border-collapse: collapse;
   font-size: 0.9rem;
+}
+
+.markdown-table-scroll {
+  max-width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+@media (max-width: 639px) {
+  .markdown-body {
+    font-size: 0.93rem;
+  }
+
+  .markdown-body pre {
+    margin-left: -0.25rem;
+    margin-right: -0.25rem;
+    border-radius: 8px;
+    padding: 0.8rem;
+    font-size: 0.76rem;
+  }
+
+  .markdown-body th,
+  .markdown-body td {
+    min-width: 7rem;
+    padding: 0.45rem 0.6rem;
+  }
 }
 
 .markdown-body th,
