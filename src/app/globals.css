@@ -1,0 +1,271 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme inline {
+  --color-charcoal: #252725;
+  --color-warm-charcoal: #353832;
+  --color-sand: #e9e3d7;
+  --color-light-sand: #f5f2eb;
+  --color-navy: #243b5a;
+  --color-muted-navy: #405775;
+  --color-line: #d8d1c5;
+  --color-muted: #858276;
+  --color-surface: #f5f2eb;
+  --color-canvas: #e9e3d7;
+  --color-ink: #252725;
+  --color-ink-soft: #353832;
+  --color-faint: #858276;
+  --color-stroke: #d8d1c5;
+  --font-sans: var(--font-inter);
+  --font-mono: var(--font-ibm);
+}
+
+:root {
+  color-scheme: light;
+  --app-canvas: #e9e3d7;
+  --app-surface: #f5f2eb;
+  --app-ink: #252725;
+  --app-ink-soft: #353832;
+  --app-faint: #858276;
+  --app-stroke: #d8d1c5;
+  --app-code: #252725;
+  --app-code-fg: #f5f2eb;
+  --app-focus: #243b5a;
+  --app-danger: #8f3d3d;
+  --app-danger-surface: #f3e4e0;
+}
+
+.dark {
+  color-scheme: dark;
+  --color-canvas: #1d1f1d;
+  --color-surface: #2b2d2b;
+  --color-ink: #f5f2eb;
+  --color-ink-soft: #e9e3d7;
+  --color-faint: #a8a49a;
+  --color-stroke: #454843;
+  --color-light-sand: #2b2d2b;
+  --color-sand: #1d1f1d;
+  --color-charcoal: #f5f2eb;
+  --color-warm-charcoal: #cfc8ba;
+  --color-line: #454843;
+  --color-muted: #a8a49a;
+  --app-canvas: #1d1f1d;
+  --app-surface: #2b2d2b;
+  --app-ink: #f5f2eb;
+  --app-ink-soft: #e9e3d7;
+  --app-faint: #a8a49a;
+  --app-stroke: #454843;
+  --app-code: #141614;
+  --app-code-fg: #e9e3d7;
+  --app-focus: #c9d6e6;
+  --app-danger: #f0aaa0;
+  --app-danger-surface: #452b2b;
+}
+
+html,
+body {
+  min-height: 100%;
+  background: var(--app-canvas);
+  color: var(--app-ink);
+}
+
+body {
+  font-family: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
+  letter-spacing: -0.011em;
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in srgb, var(--app-faint) 50%, transparent) transparent;
+}
+
+::selection {
+  background: color-mix(in srgb, #243b5a 18%, transparent);
+  color: var(--app-ink);
+}
+
+textarea {
+  field-sizing: content;
+}
+
+button:focus-visible,
+a:focus-visible,
+textarea:focus-visible,
+input:focus-visible {
+  outline: 2px solid var(--app-focus);
+  outline-offset: 2px;
+}
+
+.history-row {
+  color: var(--app-ink-soft);
+}
+
+.history-row-active {
+  background: var(--app-surface);
+  color: var(--app-ink);
+}
+
+.chat-user-bubble {
+  background: #243b5a;
+  color: #f5f2eb;
+}
+
+.chat-assistant-bubble {
+  border-color: var(--app-stroke);
+  background: var(--app-surface);
+  color: var(--app-ink);
+}
+
+.chat-assistant-bubble .markdown-body {
+  color: var(--app-ink);
+}
+
+.status-error {
+  background: var(--app-danger-surface);
+  color: var(--app-danger);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+.markdown-body {
+  font-size: 0.965rem;
+  line-height: 1.7;
+  color: var(--app-ink);
+}
+
+.markdown-body > :first-child {
+  margin-top: 0;
+}
+
+.markdown-body > :last-child {
+  margin-bottom: 0;
+}
+
+.markdown-body p,
+.markdown-body ul,
+.markdown-body ol,
+.markdown-body pre,
+.markdown-body table,
+.markdown-body blockquote {
+  margin: 0.85em 0;
+}
+
+.markdown-body h2,
+.markdown-body h3 {
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  margin: 1.15em 0 0.45em;
+}
+
+.markdown-body h2 {
+  font-size: 1.05rem;
+}
+
+.markdown-body h3 {
+  font-size: 0.98rem;
+}
+
+.markdown-body ul,
+.markdown-body ol {
+  padding-left: 1.2em;
+}
+
+.markdown-body li + li {
+  margin-top: 0.25em;
+}
+
+.markdown-body a {
+  color: #243b5a;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.dark .markdown-body a {
+  color: #c9d6e6;
+}
+
+.markdown-body blockquote {
+  border-left: 2px solid var(--app-stroke);
+  padding-left: 0.9em;
+  color: var(--app-faint);
+}
+
+.markdown-body table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+
+.markdown-body th,
+.markdown-body td {
+  border: 1px solid var(--app-stroke);
+  padding: 0.5rem 0.7rem;
+  text-align: left;
+}
+
+.markdown-body th {
+  background: color-mix(in srgb, var(--app-canvas) 80%, var(--app-surface));
+  font-weight: 600;
+}
+
+.markdown-body :not(pre) > code {
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 0.84em;
+  background: color-mix(in srgb, var(--app-canvas) 88%, #243b5a);
+  border: 1px solid var(--app-stroke);
+  border-radius: 4px;
+  padding: 0.08em 0.32em;
+}
+
+.markdown-body pre {
+  margin: 0.9em 0;
+  overflow: auto;
+  border-radius: 10px;
+  background: var(--app-code);
+  color: var(--app-code-fg);
+  padding: 0.95rem 1rem;
+  font-size: 0.82rem;
+  line-height: 1.65;
+}
+
+.markdown-body pre code {
+  background: transparent;
+  padding: 0;
+  font-family: var(--font-mono), ui-monospace, monospace;
+}
+
+.hljs-keyword,
+.hljs-selector-tag,
+.hljs-built_in {
+  color: #c9d6e6;
+}
+
+.hljs-string,
+.hljs-attr {
+  color: #e9e3d7;
+}
+
+.hljs-number,
+.hljs-literal {
+  color: #d8c9a8;
+}
+
+.hljs-comment {
+  color: #9aa196;
+  font-style: italic;
+}
+
+.hljs-title,
+.hljs-section {
+  color: #f5f2eb;
+}
